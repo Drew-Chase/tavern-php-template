@@ -1,4 +1,5 @@
 #!/usr/bin/env just --justfile
+
 set windows-shell := ["powershell.exe", "-NoLogo", "-NoProfile", "-Command"]
 set shell := ["bash", "-c"]
 
@@ -13,22 +14,26 @@ dev: install
     pnpm run dev
 
 [windows]
-build: install
+build: clean install
     pnpm run build
-    Copy-Item ./api ./dist/ -Recurse -Force
-    Copy-Item ./.env.production ./dist/.env -Force
-    Copy-Item ./.htaccess ./dist/ -Force
-    Copy-Item ./nginx.conf ./dist/ -Force
-    Copy-Item ./composer.json ./dist/ -Force
-    Copy-Item ./set_root.php ./dist/ -Force
+    @echo "Coping Environment variables and PHP"
+    @Copy-Item ./api, ./.env.production, ./.htaccess, ./nginx.conf, ./composer.json, ./set_root.php ./dist/ -Recurse -Force
+    @Rename-Item ./dist/.env.production .env -Force
 
 [linux]
 [macos]
 build: install
     pnpm run build
-    cp ./api ./dist/
-    cp ./.env ./dist/
-    cp ./.htaccess ./dist/
-    cp ./nginx.conf ./dist/
-    cp ./composer.json ./dist/
-    cp ./set_root.php ./dist/
+    @cp -r ./api ./.env ./.htaccess ./nginx.conf ./composer.json ./set_root.php ./dist/
+
+[windows]
+clean:
+    @if (Test-Path .\dist\) { Remove-Item .\dist\ -Force -Recurse }
+
+[linux]
+clean:
+    @rm -rf ./dist
+
+[macos]
+clean:
+    @rm -rdf ./dist
