@@ -68,17 +68,19 @@ export function ThemeSwitchComponent()
 {
     const {theme, setTheme} = useTheme();
     return (
-        <Tooltip
-            content={`Enable ${getRealTheme(theme) === "dark" ? "Light" : "Dark"} Mode`}>
-            <Button
-                variant={"light"}
-                className={"min-w-0 h-[2rem] text-tiny"}
-                radius={"sm"}
-                onPress={() => setTheme(prev => getRealTheme(prev) === "dark" ? Themes.LIGHT : Themes.DARK)}
-            >
-                <Icon icon={`mage:${getRealTheme(theme) === "dark" ? "moon" : "sun"}-fill`} height="1rem"/>
-            </Button>
+        <Tooltip delay={0}>
+            <Tooltip.Trigger>
+                <Button
+                    variant={"tertiary"}
+                    className={"min-w-0 h-8 text-xs rounded-sm"}
+                    onPress={() => setTheme(prev => getRealTheme(prev) === "dark" ? Themes.LIGHT : Themes.DARK)}
+                >
+                    <Icon icon={`mage:${getRealTheme(theme) === "dark" ? "moon" : "sun"}-fill`} height="1rem"/>
+                </Button>
+            </Tooltip.Trigger>
+            <Tooltip.Content>
+                <p>Enable {getRealTheme(theme) === "dark" ? "Light" : "Dark"} Mode</p>
+            </Tooltip.Content>
         </Tooltip>
     );
 }
-
