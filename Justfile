@@ -27,6 +27,15 @@ build: install
     @cp -r ./api ./.env ./.htaccess ./nginx.conf ./composer.json ./set_root.php ./dist/
 
 [windows]
+rename name="":
+    @powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File ./scripts/rename.ps1 "{{ name }}"
+
+[linux]
+[macos]
+rename name="":
+    @bash ./scripts/rename.sh "{{ name }}"
+
+[windows]
 clean:
     @if (Test-Path .\dist\) { Remove-Item .\dist\ -Force -Recurse }
 
